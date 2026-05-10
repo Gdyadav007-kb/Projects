@@ -1,227 +1,259 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Delicious Dine</title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Website</title>
 
-        <style>
-            *{
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-                font-family: Arial, Helvetica, sans-serif;
-            }
+    <style>
 
-            body{
-                background: #111;
-                color: #fff;
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial,sans-serif;
+        }
+
+        body{
+            background: #0f0f0f;
+            color: #fff;
+        }
+
+        header{
+            position: sticky;
+            top: 0px;
+            background: #111;
+            padding: 15px 50px;
+            justify-content: spacebetween;
+            align-items: center;
+        }
+
+        header h1{
+            color: #ff3c00;
+        }
+
+        nav a{
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            color: #ff3c00;
+        }
+
+        .hero{
+            height: 100vh;
+            background:url(https://images.pexels.com/photos/29392549/pexels-photo-29392549.jpeg) no-repeat center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h2{
+            font-size: 50px;
+        }
+
+        .hero p{
+            margin: 15px 0;
+            color: #fff;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: #ff3c00;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 10px;
+        }
+
+        .btn:hover{
+            background: #fff;
+            color: #ff3c00;
+        }
+
+        section{
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        h2{
+            margin-bottom: 20px;
+        }
+
+        .cards{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card{
+            background: #1a1a1A;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .card,img{
+            width: 30%;
+        }
+
+        .card:hover{
+            transform: translateY(-10px);
+        }
+
+        .price{
+            font-size: 25px;
+            margin: 10px 0;
+            color: #ff3c00;
+        }
+
+        input, textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 15px;
+        }
+
+        footer{
+            background: #d8aaaa;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /*Responsive*/
+        @media (max-width:768px) {
+            .hero h2{
+                font-size: 30px;
             }
 
             header{
-                background: #000;
-                padding: 20px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                position: sticky;
-                top: 0;
+                flex-direction: column;
             }
+        }
 
-            header h1{
-                color: #f4b400;
-            }
+    </style>
 
-            nav a {
-                color: #fff;
-                margin: 0 15px;
-                text-decoration: none;
-                transition: 0.3s;
-            }
 
-            nav a:hover{
-                color: #f4b400;
-            }
+</head>
 
-            .hero{
-                height: 90vh;
-                background: url(https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3) no repeat center/cover;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                text-align: center;
-            }
+<body>
 
-            .hero h2{
-                font-size: 50px;
-                background: rgba(0, 0 ,0, 0.6);
-                padding: 20px;
-                border-radius: 10px;
-            }
+    <header>
+        <h1>Fit Zone</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#trainers">Trainers</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-            section{
-                padding: 60px 20px;
-                text-align: center;
-            }
+    <section class="hero" id="home">
+        <div>
+            <h2>Build Your Dream Body</h2>
+            <p>Join the best gym in your city</p>
+            <button class="btn">Join Now</button>
+        </div>
+    </section>
 
-            .menu {
-                display: grid;
-                grid-template-columns: repeat(auto-fit , minmax(250px 1fr));
-                gap: 30px;
-            }
+    <section id="about">
+        <h2>About Us</h2>
+        <p>We provide world-class fitness training with modern equipment and expert trainers</p>
+    </section>
 
-            .card{
-                background: #222;
-                padding: 20px;
-                border-radius: 10px;
-                transition: 0.3s;
-            }
-
-            .card:hover{
-                transform: scale(1.05);
-            }
-
-            .card img{
-                width: 100%;
-                border-radius: 20px;
-            }
-
-            .card h3{
-                margin: 10px 0;
-                color: #f4b400;
-            }
-
-            .about,.contact{
-                max-width: 800px;
-                margin: auto;
-            }
-
-            footer{
-                background: #000;
-                padding: 20px;
-                text-align: center;
-            }
-
-            button{
-                padding: 10px 20px;
-                background: #f4b400;
-                border: none;
-                color: #000;
-                cursor: pointer;
-                margin-top: 10px;
-                border-radius: 10px;
-            }
-
-            input{
-                cursor: pointer;
-                margin-top: 10px;
-                border-radius: 10px;
-            }
-
-            textarea{
-                cursor: pointer;
-                margin-top: 10px;
-                border-radius: 10px;
-            }
-
-            button:hover{
-                background: #fff;
-            }
-
-        </style>
-    </head>
-    <body>
-        <header>
-            <h1>Delicious Dine</h1>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#menu">Menu</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </header>
-
-        <section id="home" class="hero">
-            <h2>Welcome to the Delicious Dine</h2>
-        </section>
-        <section>
-            <p>Experience the heart of the countryside at The Delicious Dine, where farm-to-fork dining meets cozy rustic charm. We serve locally sourced, seasonal dishes crafted with passion, featuring comforting favorites in a warm, inviting atmosphere. Join us for a truly fresh and sustainable culinary experience.</p>
-        </section>
-
-        <section id="menu">
-            <h2>Our Menu</h2>
-            <br><br><br><br>
-            <div class="menu">
-                 <div class="card">
-                    <img src="photo-Tandoori.avif">
-                    <h3>chicken Tandoori</h3>
-                    <p>Roasted chicken tandoori in slow flame.</p>
-                 </div>
-
-                 <div class="card">
-                    <img src="istockphoto-lollypop.jpg">
-                    <h3>chicken lollypop</h3>
-                    <p>Chicken lollypop roasted with experiance and fully loaded with desi ingridents.</p>
-                 </div>
-
-                 <div class="card">
-                    <img src="istockphotos- Biryani.jpg">
-                    <h3>chicken Biryani</h3>
-                    <p>Chicken Biryani used with celum rice and fresh chicken in flavour with hydrabadi style in Delicious Dine.</p>
-                 </div>
-
-                 <div class="card">
-                    <img src="istockphoto-938742222-1024x1024.jpg">
-                    <h3>Pizza</h3>
-                    <p>Cheesy pizza delight with fresh toppings.</p>
-                 </div>
-
-                 <div class="card">
-                    <img src="istockphoto-2268414210-1024x1024.jpg">
-                    <h3>Sweet and Ice-cream</h3>
-                    <p>Delicious Dine giving you the best Sweet and Ice-cream with fresh and branded products.</p>
-                 </div>
-
-                 <div class="card">
-                    <img src="photo-chicken dehati.avif">
-                    <h3>chicken Dehati</h3>
-                    <p>Use the best chicken dehati with fresh ingridients and desi style roasted.</p>
-                 </div>
-
-                 <div class="card">
-                    <img src="photo-Mutton handi.avif">
-                    <h3>Mutton Handi</h3>
-                    <p>Use the best mutton handi ever.</p>
-                 </div>
-
-                 <div class="card">
-                    <img src="photo-butterchicken.avif">
-                    <h3>chicken butter</h3>
-                    <p>Cheesy fresh chicken butter only with Delicious Dine.</p>
-                 </div>
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="pic2.avif">
+                <h3>Weight Training</h3>
+                <p>Build strength with professional guidance.</p>
             </div>
-        </section>
 
-        <section id="about" class="about">
-            <h2>About Us</h2>
-            <p>We serve the best quality food with fresh ingredients , Experience fine dining like never before.</p>
-        </section>
+            <div class="card">
+                <img src="pic3.avif">
+                <h3>Cardio Training</h3>
+                <p>Improv stamina and endurance.</p>
+            </div>
 
-        <section id="Contact" class="content">
-            <h2>Contact Us</h2>
-            <form>
-                <input type="text" placeholder="Your Name" required>
-                <br><br>
-                <input type="Email" placeholder="Your Email" required>
-                <br><br>
-                <textarea rows="5" placeholder="Massage"></textarea>
-                <br><br>
-                <button class="btn">Send Massage</button>
-            </form>
-        </section>
+            <div class="card">
+                <img src="pic4.avif">
+                <h3>Personal Training</h3>
+                <p>Get customized workout plans.</p>
+            </div>
+        </div>
+    </section>
 
-        <footer>
-            <p>copyright 2026 Delicious Dine Resturant | All Rights Reserved</p>
-        </footer>
-    </body>
+    <section id="trainers">
+        <h2>Our Trainers</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="pic5.avif">
+                <h3>John Doe</h3>
+                <p>Fitness Coach</p>
+            </div>
+
+            <div class="card">
+                <img src="pic6.avif">
+                <h3>Jane Smith</h3>
+                <p>Yoga Trainer</p>
+            </div>
+
+            <div class="card">
+                <img src="./pic1.jpg">
+                <h3>Mike Lee</h3>
+                <p>Bodybuilding Expert</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>Pricing Plans</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Basic</h3>
+                <p class="price">$20/month</p>
+                <p>Access to gym equipment</p>
+            </div>
+
+            <div class="card">
+                <h3>Standard</h3>
+                <p class="price">$40/month</p>
+                <p>Includes group classes</p>
+            </div>
+
+            <div class="card">
+                <h3>Premium</h3>
+                <p class="price">$60/month</p>
+                <p>Personal training included</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <input type="text" placeholder="Your Name"><br>
+            <input type="email" placeholder="Your Email"><br>
+            <textarea placeholder="Massage"></textarea><br>
+            <button class="btn">Send Massage</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>copyright 2026 FitZone Gym | All  right reserved </p>
+    </footer>
+
+</body>
 </html>
